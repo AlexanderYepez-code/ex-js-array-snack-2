@@ -81,3 +81,42 @@ console.log(discountedBooks)
 
 const fullPriceBook = discountedBooks.find(d=> Number.isInteger(parseFloat(d.price)));
 console.log(fullPriceBook)
+
+// Snack 3
+
+// Creare un array (authors) che contiene gli autori dei libri.
+
+const authors = books.map(a=>a.author);
+console.log(authors)
+
+// Crea una variabile booleana (areAuthorsAdults) per verificare se gli autori sono tutti maggiorenni.
+
+const areAuthorsAdults = authors.every(a=> a.age >= 18);
+console.log(areAuthorsAdults);
+
+
+// Ordina l’array authors in base all’età, senza creare un nuovo array.
+// (se areAuthorsAdult è true, ordina in ordine crescente, altrimenti in ordine decrescente)
+
+authors.sort((a,b)=>{
+    return a.age-b.age
+});
+
+// snack 4 
+// Creare un array (ages) che contiene le età degli autori dei libri.
+
+const ages = authors.map (a => a.age)
+console.log(ages);
+
+// Calcola la somma delle età (agesSum) usando reduce.
+
+const agesSum = ages.reduce((acc, valore)=>{
+    return acc + valore 
+},0)
+
+console.log(agesSum)
+// Stampa in console l’età media degli autori dei libri.
+
+const mediaEta = agesSum / ages.length
+
+console.log(mediaEta)
